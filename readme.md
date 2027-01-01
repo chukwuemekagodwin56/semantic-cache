@@ -21,14 +21,16 @@ On 30 queries at similarity threshold 0.80, GPTCache had 13 cache hits, 4 of the
 
 ## Setup (Windows PowerShell)
 
-Requires Python 3.12 and Node.js (for `npm`).
+Requires Python 3.12.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install gptcache==0.1.44 faiss-cpu onnxruntime "tokenizers<1" sqlalchemy numpy
-npm.cmd pack "@maycombhq/embed-model@2.0.0-beta.1"
-tar -xzf maycombhq-embed-model-2.0.0-beta.1.tgz
+New-Item -ItemType Directory -Force package
+$base = "https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9"
+Invoke-WebRequest "$base/onnx/model.onnx" -OutFile package\model.onnx
+Invoke-WebRequest "$base/tokenizer.json" -OutFile package\tokenizer.json
 Get-FileHash .\package\model.onnx -Algorithm SHA256
 ```
 
@@ -49,5 +51,5 @@ This rewrites `results.csv` and `trace.jsonl`.
 - No LLM is called. Costs are calculated from list prices and assumed token counts.
 - Redis was compared from documentation only.
 - The workload is small, synthetic and includes deliberate traps.
-- The embedding model is a third-party npm repackaging and is not GPTCache's default.
-- Published latency figures come from a 1 vCPU Linux sandbox and will differ on other machines.
+- The embedding model is all-MiniLM-L6-v2, not GPTCache's default, so results may differ with the default.
+- Latency figures are from a single run on Windows and will differ on other machines.

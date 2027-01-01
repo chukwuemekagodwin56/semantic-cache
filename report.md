@@ -40,7 +40,7 @@ No single threshold separates these.
 ## Method
 
 - **Workload:** 30 hand-written queries in `workload.py`, 14 distinct intents, so at most 16 correct hits. It includes deliberate traps.
-- **Embedding:** all-MiniLM-L6-v2 (ONNX, CPU, 1 vCPU). This is not GPTCache's default model.
+- **Embedding:** all-MiniLM-L6-v2 (ONNX, CPU). This is not GPTCache's default model.
 - **Cache:** GPTCache 0.1.44 with SQLite and FAISS, scored by cosine similarity.
 - **No LLM was called.** A miss stores the intent label, so a wrong answer is a hit whose label differs from the query's.
 
@@ -79,12 +79,12 @@ All five would be false hits at a threshold at or below their score, if the firs
 
 | | Hit p50 / p95 | Miss + insert p50 / p95 |
 |---|---|---|
-| GPTCache | 8.4 / 11.1 | 14.2 / 17.8 |
-| Custom | 3.5 / 4.3 | 3.6 / 4.5 |
+| GPTCache | 43.3 / 79.7 | 52.7 / 92.2 |
+| Custom | 8.3 / 13.7 | 8.6 / 12.6 |
 
-GPTCache's miss path costs more partly because `get` and `put` are separate calls here, each embedding the query. These figures pool all thresholds and use a tiny cache, so they say nothing about scale.
+Measured on Windows with Python 3.12, in a single run. GPTCache's median hit took about five times as long as the custom cache's. I did not profile why. Its miss path also embeds the query twice here, because `get` and `put` are separate calls. These figures pool all thresholds and use a tiny cache, so they say nothing about scale.
 
-A hit avoids the model call entirely. I did not measure model latency; if a call takes 1 second or more, 14 ms of miss overhead is under 2%.
+A hit avoids the model call entirely. Model latency was not measured; if a call takes 1 second, GPTCache's miss overhead is about 5% at the median and 9% at p95.
 
 ### Cost per 1,000 requests
 
@@ -124,15 +124,21 @@ In production, also record similarity score, matched query, entry age, threshold
 
 ## Reproduce
 
-```bash
-python3 -m venv .venv && source .venv/bin/activate
+Windows PowerShell, Python 3.12:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install gptcache==0.1.44 faiss-cpu onnxruntime "tokenizers<1" sqlalchemy numpy
-npm pack @maycombhq/embed-model@2.0.0-beta.1
-tar xzf maycombhq-embed-model-2.0.0-beta.1.tgz   # creates ./package
+New-Item -ItemType Directory -Force package
+$base = "https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9"
+Invoke-WebRequest "$base/onnx/model.onnx" -OutFile package\model.onnx
+Invoke-WebRequest "$base/tokenizer.json" -OutFile package\tokenizer.json
+Get-FileHash .\package\model.onnx -Algorithm SHA256
 python run.py
 ```
 
-The npm package is a third-party repackaging of the Hugging Face model, used because Hugging Face was unreachable from my environment. The model file's SHA-256 matched the value the package declares (`759c3cd2…9c46e`), which I did not compare against Hugging Face itself.
+The model is [Xenova/all-MiniLM-L6-v2](https://huggingface.co/Xenova/all-MiniLM-L6-v2) from Hugging Face. Its SHA-256 should start with `759c3cd2` and end with `9c46e`. The results were first produced in a Linux sandbox and then reproduced on Windows with a matching hash and identical hit counts. The latency figures are from the Windows run.
 
 ## Sources
 
