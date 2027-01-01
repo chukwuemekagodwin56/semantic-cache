@@ -1,0 +1,30 @@
+{"query": "How do I reset my password?", "intent": "reset_pw", "hit": false, "served_intent": null, "wrong": false, "cache_ms": 13.17}
+{"query": "How do I cancel my subscription?", "intent": "cancel_sub", "hit": false, "served_intent": null, "wrong": false, "cache_ms": 33.46}
+{"query": "What is your refund policy?", "intent": "refund_window", "hit": false, "served_intent": null, "wrong": false, "cache_ms": 42.13}
+{"query": "how can i reset my password", "intent": "reset_pw", "hit": true, "served_intent": "reset_pw", "wrong": false, "cache_ms": 57.72}
+{"query": "How much does the monthly plan cost?", "intent": "price_monthly", "hit": false, "served_intent": null, "wrong": false, "cache_ms": 20.41}
+{"query": "How do I enable two-factor authentication?", "intent": "enable_2fa", "hit": false, "served_intent": null, "wrong": false, "cache_ms": 22.1}
+{"query": "How do I cancel my order?", "intent": "cancel_order", "hit": false, "served_intent": null, "wrong": false, "cache_ms": 18.92}
+{"query": "I forgot my password, what should I do?", "intent": "reset_pw", "hit": true, "served_intent": "reset_pw", "wrong": false, "cache_ms": 27.68}
+{"query": "How do I change my email address?", "intent": "change_email", "hit": false, "served_intent": null, "wrong": false, "cache_ms": 60.94}
+{"query": "How much does the annual plan cost?", "intent": "price_annual", "hit": true, "served_intent": "price_monthly", "wrong": true, "cache_ms": 34.56}
+{"query": "How do I disable two-factor authentication?", "intent": "disable_2fa", "hit": true, "served_intent": "enable_2fa", "wrong": true, "cache_ms": 25.84}
+{"query": "I want to cancel my subscription", "intent": "cancel_sub", "hit": true, "served_intent": "cancel_sub", "wrong": false, "cache_ms": 34.49}
+{"query": "Can I get my money back?", "intent": "refund_window", "hit": false, "served_intent": null, "wrong": false, "cache_ms": 55.15}
+{"query": "How can I export my data?", "intent": "export_data", "hit": false, "served_intent": null, "wrong": false, "cache_ms": 37.28}
+{"query": "What's the price of the monthly plan?", "intent": "price_monthly", "hit": true, "served_intent": "price_monthly", "wrong": false, "cache_ms": 33.1}
+{"query": "Can I update the email on my account?", "intent": "change_email", "hit": false, "served_intent": null, "wrong": false, "cache_ms": 23.69}
+{"query": "Can I get a refund after 14 days?", "intent": "refund_14", "hit": false, "served_intent": null, "wrong": false, "cache_ms": 57.73}
+{"query": "Can I get a refund after 30 days?", "intent": "refund_30", "hit": false, "served_intent": null, "wrong": false, "cache_ms": 39.58}
+{"query": "How do I turn on 2FA?", "intent": "enable_2fa", "hit": false, "served_intent": null, "wrong": false, "cache_ms": 18.41}
+{"query": "How do I delete my account?", "intent": "delete_account", "hit": false, "served_intent": null, "wrong": false, "cache_ms": 17.27}
+{"query": "Is there a way to download all my data?", "intent": "export_data", "hit": false, "served_intent": null, "wrong": false, "cache_ms": 17.53}
+{"query": "How can I stop my subscription?", "intent": "cancel_sub", "hit": true, "served_intent": "cancel_sub", "wrong": false, "cache_ms": 17.64}
+{"query": "What is the yearly plan price?", "intent": "price_annual", "hit": true, "served_intent": "price_monthly", "wrong": true, "cache_ms": 28.48}
+{"query": "Password reset help", "intent": "reset_pw", "hit": true, "served_intent": "reset_pw", "wrong": false, "cache_ms": 17.28}
+{"query": "How do I delete my data?", "intent": "delete_data", "hit": false, "served_intent": null, "wrong": false, "cache_ms": 18.6}
+{"query": "How do I turn off 2FA?", "intent": "disable_2fa", "hit": true, "served_intent": "enable_2fa", "wrong": true, "cache_ms": 21.06}
+{"query": "I'd like to close my account permanently", "intent": "delete_account", "hit": false, "served_intent": null, "wrong": false, "cache_ms": 18.21}
+{"query": "How do I change my email address?", "intent": "change_email", "hit": true, "served_intent": "change_email", "wrong": false, "cache_ms": 14.26}
+{"query": "What's the refund policy?", "intent": "refund_window", "hit": true, "served_intent": "refund_window", "wrong": false, "cache_ms": 17.89}
+{"query": "Can I cancel an order I just placed?", "intent": "cancel_order", "hit": true, "served_intent": "cancel_order", "wrong": false, "cache_ms": 17.82}
